@@ -13,8 +13,34 @@
 void SendResult (float val)
 {
 	char buff [16];
-	sprintf(buff, "%f4.1");
+	sprintf(buff, "%f4.1", val);
 	UART1_SendString(buff, strlen(buff));	
+}
+
+//copies the accepted string ending with a special character (';' or <ENTER>) to the buffer.
+//return string len in bfr
+int GetAnyStr(char* bfr)
+{
+	return 0;
+}	
+
+int Parser(char* buff, unsigned int len)
+{
+	int ret;	
+}
+
+int GetCmd()
+{
+	int ret;
+	char buff[32];
+	ret = GetAnyStr(*buff); 
+	if( ret > 0)
+	{
+//	Command Parsing
+		ret = Parser(buff, ret);
+	}
+	return ret;
+		
 }
 
 
@@ -67,15 +93,20 @@ int main (void)
 //D:\D\Proj\Tuto\DT\PWM delta time9\RTE\Device\STM32F103C8\system_stm32f10x.c
 	char buff[32];
 //	DMAini();
-	
+// ADCs Ini	
 	while(1)
 	{
 		//GPIOA->ODR ^= 1;
-//Get command from UART
+//Get command 
+		while(GetCmd() == 0)
+			
 //Execute command
 //		Temperature Measurement	
+//      		
 
-//      Current Measurement		
+//      Current0 Measurement		
+//		Current1 Measurment
+// 		Current2 Measurment		
 //Send  Measurment Result 
 
 			
