@@ -1,0 +1,17 @@
+*.bak
+*.crf
+*.d
+*.i
+*.o
+*.htm
+*.html
+*.map
+*.lnp
+*.bin
+*.axf
+*.hex
+*.iex
+*.zip
+*.pdf
+
+listing/
