@@ -17,11 +17,65 @@ void SendResult (float val)
 	UART1_SendString(buff, strlen(buff));	
 }
 
-//copies the accepted string ending with a special character (';' or <ENTER>) to the buffer.
-//return string len in bfr
+int HWBufDump(char* buf)
+{
+	int ret;
+	return ret;
+}
+
+char* NextSymb(char* ptr, char* bg, char* fin)
+{
+	return (ptr < fin)? ++ptr : bg;
+}
+
+
+//Copiees all new symbols from hw buffer to accumulator
+//copies the one oldest  accepted piece ending with a special character (';' or <ENTER>) to the bfr.
+//return piece len 
+#define ACCUMULATOR_LEN 128
 int GetAnyStr(char* bfr)
 {
-	return 0;
+	char fromHWBuff[64];
+	char* tmp;
+    char* hwPtr = fromHWBuff;
+	char symb;
+	int cnt = 0,  hwBufLen = HWBufDump(fromHWBuff);
+	static char accumulator[ACCUMULATOR_LEN] = {0};
+	char* accBorder = accumulator + ACCUMULATOR_LEN;
+	static char* nextPiece; //pointer to first symb regular piece 
+	static char* theEnd; //pointer to the last writed symbol in accumulator
+
+	static int pieceCnt = 0; ////the number of pieces in the buffer separated from each other by special characters	  
+	
+	if(hwBufLen > 0)
+		do
+		{
+			tmp = *NextSymb(theEnd, accumulator, accBorder);
+			if(tmp != nextPiece)
+			{
+				theEnd =  tmp;
+				*theEnd = *hwPtr++;
+				if ((*theEnd == ';') || (*theEnd == 10))
+					++pieceCnt;
+			}
+			else
+				break;
+		}
+		while(--hwBufLen > 0);
+	
+//if there are already finished mowers in the accumulator, give the oldest one	
+	if (pieceCnt > 0)
+	{		
+		do
+		{ 	
+			*bfr++ = *nextPiece;
+			NextSymb(nextPiece, accumulator, accBorder);
+			++cnt;
+		}
+		while ((symb != ';' ) && (symb != 10) );
+		--pieceCnt;
+	}	
+	return cnt;
 }	
 
 int Parser(char* buff, unsigned int len)

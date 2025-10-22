@@ -1,1 +1,5 @@
 21.10.25 Cmd parsing begin
+22.10.25 //Copiees all new symbols from hw buffer to accumulator
+		 //copies the one oldest  accepted piece ending with a special character (';' or <ENTER>) to the bfr.
+		 //return piece len 
+            int GetAnyStr(char* bfr)
